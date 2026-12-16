@@ -327,3 +327,9 @@ footer { padding: 22px 4px 32px; display: flex; justify-content: space-between; 
   .stores svg { width: 20px; }
   .app-links { font-size: 11px; gap: 0 9px; }
 }
+
+#downloads {
+  justify-content: flex-start;
+  margin-top: clamp(18px, 1.65vw, 24px);
+  scroll-margin-top: min(68vh, 515px);
+}
