@@ -7,6 +7,7 @@
 - [App and store links](https://sunset-score.com/apps/sunset-score/): Check sunrise and sunset scores from 0 to 100 for cities around the world, up to five days ahead.
 - [Subscription prices](https://sunset-score.com/apps/sunset-score/#pricing): The download is free. In the US, forecasts and alerts cost $0.99 per month or $7.99 per year. Prices can vary by region.
 - [How the forecast works](https://sunset-score.com/how-it-works/): What the score measures and how to read it. A score of 80 is not an 80% chance of a beautiful sky.
+- [Sunset Score research](https://sunset-score.com/research/index.md) — See example skies, compare notification frequency in six cities and check our forecast test results.
 - [Support and FAQ](https://sunset-score.com/sunset-score/support/): Alerts, saved cities, location access and subscription cancellation.
 
 ## Double You
