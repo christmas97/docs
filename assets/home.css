@@ -328,6 +328,24 @@ footer { padding: 22px 4px 32px; display: flex; justify-content: space-between; 
   .app-links { font-size: 11px; gap: 0 9px; }
 }
 
+@media (max-width: 440px) {
+  #sunset-score .app-links {
+    margin-inline: calc(9px - var(--edge));
+    column-gap: 2.4vw;
+    font-size: clamp(12px, 3.2vw, 13px);
+    letter-spacing: -.015em;
+  }
+}
+
+@media (max-width: 359px) {
+  #sunset-score .app-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-items: center;
+    column-gap: 24px;
+  }
+}
+
 #downloads {
   justify-content: flex-start;
   margin-top: clamp(18px, 1.65vw, 24px);

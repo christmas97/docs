@@ -10,8 +10,8 @@ Pick your city and turn on notifications. You don’t have to check the app agai
 | --- | --- | --- | --- |
 | **Absent** · No notification | ![Fog hides the sunrise above a forest in Austria.](photos/absent-1.jpg) | ![Mist hides the sky and the far shore of a lake.](photos/absent-2.jpg) | ![A wall of low mist covers the hills at sunrise.](photos/absent-3.jpg) |
 | **Good** · No notification | ![The sun just above the horizon under a clear blue sky.](photos/good-1.jpg) | ![A clear evening sky behind the buildings in central Sydney.](photos/good-2.jpg) | ![The sun touches the horizon beyond an open country road.](photos/good-3.jpg) |
-| **Great** · Notification | ![Pink sunrise reflected in the water around a tree and pier.](photos/great-1.jpg) | ![Deep blue and gold over the waves at sunset.](photos/great-2.jpg) | ![A band of bright coral above a rocky shore.](photos/great-3.jpg) |
-| **Stunning** · Notification | ![A blazing orange sunset reflected in still water.](photos/stunning-1.jpg) | ![Red and gold stretch over the sea at sunrise.](photos/stunning-2.jpg) | ![Long pink streaks above the New York skyline and a sheet of ice.](photos/stunning-3.jpg) |
+| **Great** · Notification | ![Pink light over pine trees and a frozen lake.](photos/great-1.jpg?v=491e954c8301) | ![Gold and orange reflected on wet sand.](photos/great-2.jpg?v=adff7afdef1d) | ![Pink streaks of light above the Los Angeles skyline.](photos/great-3.jpg?v=0923f384f04a) |
+| **Stunning** · Notification | ![Rivers of red and gold light above a dark ridge.](photos/stunning-1.jpg?v=2d65d0d19d87) | ![Bands of pink and red across the evening sky over the sea.](photos/stunning-2.jpg?v=5344f10e9795) | ![A burst of orange light fills the sky between buildings.](photos/stunning-3.jpg?v=33ca3e8f8ad5) |
 
 We found that about **4.5%** of sunrises and sunsets are Great or better, and only about **0.3%** are Stunning. (These numbers vary by place and season.)
 
