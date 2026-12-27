@@ -370,15 +370,15 @@ footer { padding: 22px 4px 32px; display: flex; justify-content: space-between; 
   scroll-margin-top: min(68vh, 515px);
 }
 
-/* Forecast globe */
+/* Match the globe link to the combined width of the store buttons. */
+.download-links { width: fit-content; max-width: 100%; }
 .globe-link {
   container-type: inline-size;
   display: grid;
   align-items: center;
   grid-template-columns: 34% 1fr 11%;
   column-gap: 1.8%;
-  width: min(100%, 426px);
-  margin-top: clamp(20px, 2vw, 29px);
+  margin-top: 11px;
   border-radius: 10px;
   background: var(--ink);
   color: var(--paper);
@@ -393,9 +393,6 @@ footer { padding: 22px 4px 32px; display: flex; justify-content: space-between; 
 }
 .globe-link svg { width: 6.3cqw; height: auto; color: var(--gold); }
 .globe-link:focus-visible { outline-color: var(--blue); }
-@media (max-width: 780px) {
-  .globe-link { margin-inline: auto; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .globe-link svg { transition: transform .18s ease-out; }
   .globe-link:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
