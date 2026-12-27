@@ -20,7 +20,9 @@ Open [the local homepage](http://127.0.0.1:8765/). Use the server rather than do
 - `/sunset-score/support/` and `/double-you/support/`: support and FAQs.
 - `/sunset-score/` and `/double-you/`: original privacy/terms URLs, preserved for existing store and app links.
 
-Shared styling lives in `assets/site.css`. The homepage retains its original striped background. All pages use the Sunset Score browser and touch icons from `/sunset-score/`. Keep the copies at the site root and the two sizes in `/favicon.ico` in sync with those icons. Existing screenshots and store links have been retained. All copy and FAQ answers are in the HTML, including when JavaScript is disabled.
+Shared styling lives in `assets/site.css`. The homepage retains its original striped background. Existing screenshots and store links have been retained. All copy and FAQ answers are in the HTML, including when JavaScript is disabled.
+
+All pages use the circular `/sunset-score/favicon.svg` for browser tabs. The SVG clips the embedded Sunset Score artwork to a circle. When updating it, export transparent 16 × 16 and 32 × 32 PNGs to both `/sunset-score/` and the site root, refresh their `?v=` hashes in the HTML and include both sizes in `/favicon.ico`. The Apple touch icon stays square.
 
 The stylesheet links include a `?v=` content hash. Whenever `assets/site.css` changes, update that value in every HTML page to the first 12 characters of its SHA-256 hash before publishing. This gives returning visitors the matching stylesheet instead of a cached earlier version. Check an ordinary reload as well as a fresh visit.
 
