@@ -2,7 +2,7 @@
 
 Last updated October 28, 2026
 
-**Sunset Score Globe** has its own [privacy notice](https://api.sunset-score.com/globe/about.html#privacy) and [terms of use](https://api.sunset-score.com/globe/about.html#terms). See [company details](https://api.sunset-score.com/globe/about.html#operator).
+**Sunset Score Globe** has its own [privacy notice](https://globe.sunset-score.com/about.html#privacy) and [terms of use](https://globe.sunset-score.com/about.html#terms). See [company details](https://globe.sunset-score.com/about.html#operator).
 
 **Developer API and MCP:** [Section 17](#developer-api-and-mcp-privacy) describes how we process data for these services.
 
