@@ -1,6 +1,6 @@
 # PRIVACY POLICY
 
-Last updated October 28, 2026
+Last updated December 27, 2026
 
 **Sunset Score Globe** has its own [privacy notice](https://globe.sunset-score.com/about.html#privacy) and [terms of use](https://globe.sunset-score.com/about.html#terms). See [company details](https://globe.sunset-score.com/about.html#operator).
 
@@ -23,7 +23,7 @@ This Privacy Notice for **CHRISTMAS SERVICES SRL** ("we," "us," or "our"), descr
 
 **Do we collect any information from third parties?** We do not collect information from third parties beyond the external APIs we call to provide the service and our crash reporting provider.
 
-**Do we use cookies, ads, or Google Analytics?** No. We do not use cookies or third-party advertising, and we do not use Google Analytics.
+**Does the app use cookies, ads or Google Analytics?** The mobile app uses none of these. The separate [web globe](https://globe.sunset-score.com/about.html#privacy) can remember your privacy choices in a first-party cookie. Its optional usage measurement and store campaign reporting each require your permission.
 
 **Do we use crash reporting?** Yes. We use Sentry for crash reporting and diagnostics (see details below).
 
@@ -76,7 +76,7 @@ Our servers process the locations you request, app installation identifiers, sub
 
 *In Short:* Our servers receive technical data needed to run and protect the app.
 
-This includes app installation identifiers, connection information and subscription records. If you use alerts, we also store notification tokens, device details and your alert settings. We do not use cookies or similar tracking technologies, and we do not serve ads.
+This includes app installation identifiers, connection information and subscription records. If you use alerts, we also store notification tokens, device details and your alert settings. The mobile app does not use cookies or similar tracking technologies and does not serve ads.
 
 The app also uses the following services:
 
