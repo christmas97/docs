@@ -391,14 +391,6 @@ footer { padding: 22px 4px 32px; display: flex; justify-content: space-between; 
   font-size: clamp(17px, 6.4cqw, 27px);
   letter-spacing: -.032em;
 }
-.globe-link small {
-  display: block;
-  margin-top: 1.15cqw;
-  font: 500 12px/1.1 Space, sans-serif;
-  font-size: clamp(10.5px, 3.6cqw, 15px);
-  letter-spacing: -.015em;
-  color: var(--gold);
-}
 .globe-link svg { width: 6.3cqw; height: auto; color: var(--gold); }
 .globe-link:focus-visible { outline-color: var(--blue); }
 @media (max-width: 780px) {
