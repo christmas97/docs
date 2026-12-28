@@ -2,7 +2,7 @@ Updated 28 December 2026. We’ve clarified how to control crash reports and whe
 
 **CHRISTMAS SERVICES SRL**, Romania, provides Double You and is the controller of the personal data described here. [Company details and registered office](https://globe.sunset-score.com/company.html) · [info@sunset-score.com](mailto:info@sunset-score.com)
 
-[Recordings](#recordings-and-permissions) · [Crash reports](#optional-crash-reports) · [Your rights](#your-privacy-rights) · [Terms of use](#terms-of-use) · [Website privacy](../sunset-score/#website-privacy)
+[Recordings](#recordings-and-permissions) · [Crash reports](#optional-crash-reports) · [Your rights](#your-privacy-rights) · [Delete data](/double-you/delete-data/) · [Terms of use](#terms-of-use) · [Website privacy](../sunset-score/#website-privacy)
 
 ## Privacy policy
 
@@ -16,7 +16,7 @@ You can manage these permissions in your phone settings. Without a permission, t
 
 If you opt in, Double You uses [Sentry](https://sentry.io/privacy/) to help find and fix bugs. Reports can include the device model, operating system, app version, device state, error messages, stack traces and actions leading up to an error. The app filters common file paths and personal fields. Reports may still contain technical identifiers or incidental details, and Sentry receives a network connection from your device. Your recordings aren’t attached to crash reports.
 
-Our basis is your consent. The preference is saved on your device. **To withdraw, turn off Send Crash Reports in Settings, then fully close and reopen the app.** In some versions, reporting can stay active until the app closes. You can use the editor without enabling reports. Withdrawal doesn’t affect earlier lawful processing. Reports are kept according to the project’s retention settings.
+Our basis is your consent. The preference is saved on your device. **To withdraw, turn off Send Crash Reports in Settings, then fully close and reopen the app.** In some versions, reporting can stay active until the app closes. You can use the editor without enabling reports. Withdrawal doesn’t affect earlier lawful processing. Our Sentry projects use EU storage and are set to strip IP addresses from new reports. On our current plan, Sentry keeps [individual error events for 30 days](https://www.sentry.help/en/articles/13964940-how-long-are-my-organization-s-audit-logs-stored).
 
 ### Purchases and support
 
@@ -27,6 +27,8 @@ If you email us, we receive your address, message and attachments. We use them t
 Sentry, app stores and email providers may process personal data outside the EEA, including in the US. Depending on the destination and provider, safeguards can include an [EU adequacy decision](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en) or European Commission standard contractual clauses. Contact us for details or a copy of applicable safeguards.
 
 ### Your privacy rights
+
+[Request deletion of Double You data](/double-you/delete-data/). You can do this by email without an account or access to the app.
 
 **You may object to processing based on legitimate interests for reasons relating to your situation.** Depending on the law where you live, you can ask for access, correction, erasure, restriction or a portable copy of your data. We can’t retrieve videos stored only on your phone.
 

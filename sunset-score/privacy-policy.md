@@ -4,7 +4,7 @@ Updated 28 December 2026. We’ve clarified location records, notifications, dia
 
 **CHRISTMAS SERVICES SRL**, Romania, operates Sunset Score and is the controller of the personal data described here. [Company details and registered office](https://globe.sunset-score.com/company.html) · [info@sunset-score.com](mailto:info@sunset-score.com)
 
-[Mobile app](#app-privacy) · [Website](#website-privacy) · [Globe](https://globe.sunset-score.com/about.html#privacy) · [API and MCP](#developer-api-and-mcp-privacy) · [Your rights](#your-rights) · [Terms](#terms-and-conditions)
+[Mobile app](#app-privacy) · [Website](#website-privacy) · [Globe](https://globe.sunset-score.com/about.html#privacy) · [API and MCP](#developer-api-and-mcp-privacy) · [Your rights](#your-rights) · [Delete data](/sunset-score/delete-data/) · [Terms](#terms-and-conditions)
 
 ## App privacy
 
@@ -22,7 +22,7 @@ We process forecast requests to perform our contract. We use device location wit
 
 - **Forecast history.** To investigate errors and check performance, we keep a rolling 30-day request history. It can include a pseudonymous installation identifier, request time, dates, time zone, place name or ID, a sharing label if supplied, coordinates rounded to 0.1°, results and errors. The location may still identify a place. This history excludes raw IP addresses.
 - **Service records.** We retain alert settings and tokens to run and manage alerts, and device and purchase records to maintain access, handle restores, resolve disputes and meet recordkeeping obligations. Removing an alert or uninstalling the app doesn’t automatically erase past delivery records or server logs. You can request deletion below.
-- **Errors.** We use [Sentry](https://sentry.io/privacy/) for crash and error reports in supported releases. Reports may contain technical context such as device type, app version, a stack trace and recent app actions. We filter common sensitive values, but error details can still include location or request information. Connecting to a service exposes an IP address to it. The project’s retention window limits how long Sentry keeps reports for investigating failures.
+- **Errors.** We use [Sentry](https://sentry.io/privacy/) for crash and error reports in supported releases. Reports may contain technical context such as device type, app version, a stack trace and recent app actions. We filter common sensitive values, but error details can still include location or request information. Connecting to a service exposes an IP address to it. Our Sentry projects use EU storage and are set to strip IP addresses from new reports. On our current plan, Sentry keeps [individual error events for 30 days](https://www.sentry.help/en/articles/13964940-how-long-are-my-organization-s-audit-logs-stored).
 - **Server logs.** Errors can include coordinates, weather request URLs and notification or device details. The system journal rotates based on space, with no fixed time limit. Forwarded logs rotate weekly with four archives and the current file. These records may outlast request history.
 
 We use request history, diagnostics and server logs for our legitimate interests in keeping the service reliable, diagnosing faults and protecting access. We restrict access to operational records. For help requests, we use your email and what you send to answer you, perform our contract or address a complaint. We keep correspondence as needed to resolve the matter and any related legal claims. Please leave out passwords and payment details.
@@ -52,6 +52,8 @@ We rely on our legitimate interests in fulfilling requests, troubleshooting and 
 Hetzner hosts our application servers in Germany. Providers such as Apple, Google, GitHub, Sentry and email services may process data outside the EEA, including in the US. Transfer safeguards depend on the recipient and destination. They can include [EU adequacy decisions](https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en), including for Switzerland where Open-Meteo is based, or European Commission standard contractual clauses. Contact us for details or a copy of applicable safeguards. [Firebase privacy information](https://firebase.google.com/support/privacy) covers push delivery.
 
 ## Your rights
+
+[Request deletion of Sunset Score data](/sunset-score/delete-data/). You can do this by email without an account or access to the app.
 
 **You can object to processing based on legitimate interests for reasons relating to your situation.** You can withdraw consent at any time without affecting earlier lawful processing.
 

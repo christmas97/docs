@@ -298,7 +298,8 @@ details[open] summary::after { content: '−'; }
 .answer { max-width: 69ch; padding-bottom: 40px; font-weight: 400; }
 .answer h3 { margin: 1em 0 0; font-size: 23px; }
 .answer h4 { margin: 1.3em 0 .35em; font-weight: 600; }
-footer .sal { max-width: 100%; width: 250px; min-height: 50px; display: grid; place-items: center; text-align: center; padding: 5px 16px; border: 1px solid #fffaf37d; border-radius: 6px; font-size: 13px; }
+footer .sal { max-width: 100%; }
+footer .sal img { width: 250px; height: auto; max-width: 100%; aspect-ratio: 5 / 1; }
 footer { padding: 22px 4px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; justify-content: space-between; font-size: 14px; color: var(--paper); }
 
 @media (hover: hover) {
