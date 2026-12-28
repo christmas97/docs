@@ -2,7 +2,7 @@
 
 Updated 28 December 2026. We’ve clarified location records, notifications, diagnostics and the choices you have on our websites. We’ve also simplified the terms and explained how to cancel or request a refund.
 
-**CHRISTMAS SERVICES SRL**, Romania, operates Sunset Score and is the controller of the personal data described here. [Company details and registered office](https://globe.sunset-score.com/company.html) · [info@sunset-score.com](mailto:info@sunset-score.com)
+**[CHRISTMAS SERVICES SRL](https://globe.sunset-score.com/company.html)**, Romania, operates Sunset Score and is the controller of the personal data described here. [info@sunset-score.com](mailto:info@sunset-score.com)
 
 [Mobile app](#app-privacy) · [Website](#website-privacy) · [Globe](https://globe.sunset-score.com/about.html#privacy) · [API and MCP](#developer-api-and-mcp-privacy) · [Your rights](#your-rights) · [Delete data](/sunset-score/delete-data/) · [Terms](#terms-and-conditions)
 
@@ -21,7 +21,9 @@ We process forecast requests to perform our contract. We use device location wit
 ## Diagnostics and retention
 
 - **Forecast history.** To investigate errors and check performance, we keep a rolling 30-day request history. It can include a pseudonymous installation identifier, request time, dates, time zone, place name or ID, a sharing label if supplied, coordinates rounded to 0.1°, results and errors. The location may still identify a place. This history excludes raw IP addresses.
-- **Service records.** We retain alert settings and tokens to run and manage alerts, and device and purchase records to maintain access, handle restores, resolve disputes and meet recordkeeping obligations. Removing an alert or uninstalling the app doesn’t automatically erase past delivery records or server logs. You can request deletion below.
+- **Alert history.** A daily cleanup normally removes old alert checks and delivery records, including any copies of push tokens in them, once the event and the related checks or delivery attempts are more than 90 days old.
+- **Devices and alerts.** We keep your saved alerts and device settings so alerts can keep working even if you rarely open the app. We clear a disabled device’s push token after seven days if Firebase confirmed it was unregistered and we can verify that the same token failed and isn’t shared with another registration. We keep uncertain records to avoid interrupting delivery. We also clear unused installation IDs after 90 days of inactivity once no related service records remain.
+- **Purchases.** We keep purchase records as needed to maintain access, restore purchases, prevent fraud, resolve disputes and meet legal obligations. Uninstalling the app doesn’t tell us which records to remove. You can [request deletion](/sunset-score/delete-data/) without an account.
 - **Errors.** We use [Sentry](https://sentry.io/privacy/) for crash and error reports in supported releases. Reports may contain technical context such as device type, app version, a stack trace and recent app actions. We filter common sensitive values, but error details can still include location or request information. Connecting to a service exposes an IP address to it. Our Sentry projects use EU storage and are set to strip IP addresses from new reports. On our current plan, Sentry keeps [individual error events for 30 days](https://www.sentry.help/en/articles/13964940-how-long-are-my-organization-s-audit-logs-stored).
 - **Server logs.** Errors can include coordinates, weather request URLs and notification or device details. The system journal rotates based on space, with no fixed time limit. Forwarded logs rotate weekly with four archives and the current file. These records may outlast request history.
 

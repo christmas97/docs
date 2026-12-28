@@ -1,6 +1,6 @@
 Updated 28 December 2026. We’ve clarified how to control crash reports and where your recordings go. These terms also explain refunds and your consumer rights.
 
-**CHRISTMAS SERVICES SRL**, Romania, provides Double You and is the controller of the personal data described here. [Company details and registered office](https://globe.sunset-score.com/company.html) · [info@sunset-score.com](mailto:info@sunset-score.com)
+**[CHRISTMAS SERVICES SRL](https://globe.sunset-score.com/company.html)**, Romania, provides Double You and is the controller of the personal data described here. [info@sunset-score.com](mailto:info@sunset-score.com)
 
 [Recordings](#recordings-and-permissions) · [Crash reports](#optional-crash-reports) · [Your rights](#your-privacy-rights) · [Delete data](/double-you/delete-data/) · [Terms of use](#terms-of-use) · [Website privacy](../sunset-score/#website-privacy)
 
