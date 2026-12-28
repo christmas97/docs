@@ -30,7 +30,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/sunset-score/favicon-16x16.png?v=9efa36b585af">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/sunset-score/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/sunset-score/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/home.css?v=0c4ee9fade09">
+  <link rel="stylesheet" href="/assets/home.css?v=15e8f6104632">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -323,12 +323,21 @@
       </div>
       <div class="theater">
         <div class="movie">
-          <iframe loading="lazy"
-            src="https://www.youtube-nocookie.com/embed/uQQL4e3Gtnw?playsinline=1&amp;rel=0"
-            width="405" height="720" title="Sunset Score — I Woke Up at 6AM to See If My App Was Right"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+          <button type="button" class="watch" aria-describedby="video-privacy" hidden>
+            <img src="/assets/home/sunrise-video.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="movie-title">I woke up at 6am to see if my app was right</span>
+            <span class="play"><svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect fill="#f03" x="0" y="1" width="30" height="20" rx="6"/><path d="M12 6.5V15.5L20 11Z" fill="white"/></svg>Play on YouTube</span>
+          </button>
+          <noscript><a class="movie-link" href="https://www.youtube.com/watch?v=uQQL4e3Gtnw" rel="noreferrer">Watch on YouTube</a></noscript>
+          <template id="player">
+            <iframe src="https://www.youtube-nocookie.com/embed/uQQL4e3Gtnw?playsinline=1&amp;rel=0&amp;autoplay=1"
+              width="405" height="720" title="Sunset Score — I Woke Up at 6AM to See If My App Was Right"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </template>
         </div>
+        <p id="video-privacy">By playing, you allow YouTube to receive your IP address and use cookies. <a href="/sunset-score/#website-privacy">Privacy</a></p>
+        <button class="stop-movie" type="button" hidden>Close video</button>
       </div>
       <section id="note" aria-labelledby="note-title">
         <h2 id="note-title">I don’t want you to use this app.</h2>
@@ -447,8 +456,10 @@
   </main>
   <footer>
     <a href="mailto:info@sunset-score.com">info@sunset-score.com</a>
-    <a href="https://globe.sunset-score.com/about.html#operator" rel="noreferrer">Legal</a>
+    <a href="/sunset-score/#website-privacy">Privacy &amp; terms</a>
+    <a href="https://globe.sunset-score.com/company.html" rel="noreferrer">Company details</a>
     <a href="/about/">About</a>
+    <a class="sal" lang="ro" href="https://reclamatiisal.anpc.ro/" rel="noreferrer">ANPC · Soluționarea alternativă a litigiilor</a>
   </footer>
   <dialog aria-label="Screenshot" id="zoom">
     <form method="dialog">
@@ -458,6 +469,32 @@
     </form>
   </dialog>
   <script>
+    // Keep the third-party player inert until the visitor chooses this video.
+    const movie = document.querySelector('.movie');
+    const play = movie.querySelector('.watch');
+    const closeMovie = document.querySelector('.stop-movie');
+    const videoPrivacy = document.getElementById('video-privacy');
+    play.addEventListener('click', () => {
+      if (play.hidden) return;
+      const frame = document.getElementById('player').content.firstElementChild.cloneNode(true);
+      play.hidden = videoPrivacy.hidden = true;
+      closeMovie.hidden = false;
+      movie.append(frame);
+      frame.focus({preventScroll: true});
+    });
+    function stopMovie() {
+      if (closeMovie.hidden) return;
+      movie.querySelector('iframe')?.remove();
+      play.hidden = videoPrivacy.hidden = false;
+      closeMovie.hidden = true;
+    }
+    closeMovie.addEventListener('click', () => {
+      stopMovie();
+      play.focus({preventScroll: true});
+    });
+    window.addEventListener('pagehide', stopMovie);
+    play.hidden = false;
+
     const zoom = document.getElementById('zoom');
     const full = new Image();
     zoom.prepend(full);

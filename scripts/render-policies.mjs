@@ -6,47 +6,57 @@ import { resolve, dirname } from 'node:path';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const { Marked } = await import(process.env.MARKED_MODULE || 'marked');
-const privacyIds = {
-  'WHAT INFORMATION DO WE COLLECT?': 'infoCollect',
-  'HOW DO WE PROCESS YOUR INFORMATION?': 'processInfo',
-  'WHAT LEGAL BASES DO WE RELY ON TO PROCESS YOUR INFORMATION?': 'legalBases',
-  'WHEN AND WITH WHOM DO WE SHARE YOUR PERSONAL INFORMATION?': 'shareInfo',
-  'IS YOUR INFORMATION TRANSFERRED INTERNATIONALLY?': 'transferInfo',
-  'HOW LONG DO WE KEEP YOUR INFORMATION?': 'infoRetention',
-  'HOW DO WE KEEP YOUR INFORMATION SAFE?': 'infoSafety',
-  'DO WE COLLECT INFORMATION FROM MINORS?': 'minorsInfo',
-  'WHAT ARE YOUR PRIVACY RIGHTS?': 'privacyRights',
-  'CONTROLS FOR DO-NOT-TRACK FEATURES': 'doNotTrack',
-  'DO UNITED STATES RESIDENTS HAVE SPECIFIC PRIVACY RIGHTS?': 'usRights',
-  'DO OTHER REGIONS HAVE SPECIFIC PRIVACY RIGHTS?': 'regionRights',
-  'DO WE MAKE UPDATES TO THIS NOTICE?': 'noticeUpdates',
-  'HOW CAN YOU CONTACT US ABOUT THIS NOTICE?': 'contact',
-  'HOW CAN YOU REVIEW, UPDATE, OR DELETE THE DATA WE COLLECT FROM YOU?': 'reviewUpdateDelete',
+// Keep links in installed apps, published API docs and earlier policies working.
+// Each old fragment points at the current section on the same topic.
+const sunsetAliases = {
+  'privacy-notice': 'privacy-policy summary-of-key-points table-of-contents',
+  'app-privacy': 'infoCollect personal-information-you-disclose-to-us information-automatically-collected processInfo legalBases minorsInfo no-account-required',
+  'diagnostics-and-retention': 'infoRetention infoSafety user-data',
+  'providers-and-international-transfers': 'shareInfo transferInfo third-party-websites-and-content',
+  'your-rights': 'privacyRights doNotTrack usRights regionRights contact reviewUpdateDelete',
+  'terms-and-conditions': 'agreement-to-our-legal-terms table-of-contents-2',
+  'forecasts-and-responsible-use': 'description-of-sunset-score-and-its-services our-services intellectual-property-rights our-intellectual-property your-use-of-our-services your-submissions you-are-responsible-for-what-you-post-or-upload user-representations prohibited-activities user-generated-contributions contribution-license guidelines-for-reviews services-management term-and-termination modifications-and-interruptions corrections disclaimer',
+  'subscriptions': 'purchases-and-payment billing-and-renewal cancellation-and-refunds fee-changes',
+  'refunds-and-consumer-rights': 'limitations-of-liability indemnification',
+  'support-and-disputes': 'noticeUpdates governing-law dispute-resolution informal-negotiations binding-arbitration restrictions exceptions-to-informal-negotiations-and-arbitration electronic-communications-transactions-and-signatures california-users-and-residents miscellaneous contact-us',
+};
+const doubleAliases = {
+  'privacy-policy': 'introduction table-of-contents',
+  'recordings-and-permissions': 'information-we-collect information-we-do-not-collect camera-and-storage-access on-device-processing',
+  'optional-crash-reports': 'crash-reports-and-diagnostics-via-sentry sentry-error-monitoring data-storage-and-security crash-data-storage-sentry security-measures data-retention',
+  'purchases-and-support': 'contacting-us how-we-use-your-information third-party-services app-store-google-play international-data-transfers',
+  'your-privacy-rights': 'european-economic-area-eea-united-kingdom-uk-and-switzerland united-states-state-privacy-laws contact-us-2',
+  'terms-of-use': 'agreement-to-terms',
+  'your-licence-and-content': 'license-to-use-the-app intellectual-property-rights our-intellectual-property your-content user-representations prohibited-activities childrens-privacy',
+  'purchases-and-refunds': 'purchases-and-payments disclaimer-of-warranties limitation-of-liability indemnification',
+  'help-and-disputes': 'governing-law-and-dispute-resolution governing-law dispute-resolution changes-to-terms termination severability entire-agreement contact-us changes-to-this-privacy-policy',
 };
 
 for (const [source, output, sunset] of [
   ['sunset-score/privacy-policy.md', 'sunset-score/index.html', true],
   ['terms-and-privacy.md', 'double-you/index.html', false],
 ]) {
+  const aliases = sunset ? sunsetAliases : doubleAliases;
   const used = new Set();
   const marked = new Marked({ gfm: true, renderer: {
     heading(token) {
       const text = token.text.replace(/^\d+\.\s*/, '');
-      let id = sunset && privacyIds[text] || text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
-      if (sunset && token.depth === 1 && text === 'PRIVACY POLICY') id = 'privacy-notice';
-      const base = id;
-      for (let i = 2; used.has(id); i++) id = `${base}-${i}`;
-      used.add(id);
+      const id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      const legacy = aliases[id]?.split(' ') || [];
+      for (const fragment of [id, ...legacy]) {
+        if (used.has(fragment)) throw new Error('Duplicate policy section ' + fragment);
+        used.add(fragment);
+      }
+      const anchors = legacy.map(name => `<span aria-hidden="true" id="${name}"></span>`).join('');
       const depth = Math.min(6, token.depth + (sunset ? 1 : 0));
-      return `<h${depth} id="${id}">${this.parser.parseInline(token.tokens)}</h${depth}>\n`;
+      return anchors + `<h${depth} id="${id}">${this.parser.parseInline(token.tokens)}</h${depth}>\n`;
     },
   }});
   const markdown = await readFile(resolve(root, source), 'utf8');
-  // Repair the source's bare-www destination without changing policy wording.
-  const content = marked.parse(markdown).replaceAll(
-    'href="www.sunset-score.com/sunset-score"',
-    'href="https://sunset-score.com/sunset-score/"',
-  );
+  const content = marked.parse(markdown);
+  for (const id of Object.keys(aliases)) {
+    if (!used.has(id)) throw new Error('Missing policy section ' + id);
+  }
   const destination = resolve(root, output);
   const page = await readFile(destination, 'utf8');
   const pattern = /<!-- policy-content:start -->[\s\S]*?<!-- policy-content:end -->/;
